@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>40-Tage Trainingsplan – Flying Dutchman WM</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #08111f;
+  --deep: #0d1e35;
+  --ocean: #132d4a;
+  --blue: #1a5a8a;
+  --cyan: #00c2d4;
+  --gold: #f5a623;
+  --green: #2ecc71;
+  --text: #b8d0e8;
+  --white: #f0f8ff;
+  --card: #0f1e32;
+  --border: rgba(0,194,212,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;}
+
+/* ===== OVERVIEW PAGE ===== */
+#overview-page { display:block; }
+#day-page { display:none; }
+
+/* HEADER */
+.main-header {
+  background: linear-gradient(160deg, #0a1f3a 0%, #0d2d4f 50%, #091828 100%);
+  padding: 52px 24px 40px;
+  text-align: center;
+  border-bottom: 2px solid var(--cyan);
+  position: relative;
+  overflow: hidden;
+}
+.main-header::after {
+  content:'';position:absolute;inset:0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(0,194,212,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.sail-icon { font-size:60px; display:block; animation: sway 5s ease-in-out infinite; }
+@keyframes sway { 0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);} }
+.main-header h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(48px,10vw,90px);
+  letter-spacing:5px; color:var(--white); line-height:1; position:relative;
+}
+.main-header h1 em { color:var(--cyan); font-style:normal; }
+.tagline {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:16px; letter-spacing:6px; color:var(--gold);
+  text-transform:uppercase; margin-top:10px; position:relative;
+}
+.pills {
+  display:flex; justify-content:center; gap:12px; flex-wrap:wrap;
+  margin-top:22px; position:relative;
+}
+.pill {
+  background:rgba(0,194,212,0.1); border:1px solid rgba(0,194,212,0.3);
+  border-radius:100px; padding:5px 18px; font-size:13px; font-weight:600;
+  letter-spacing:1px; color:var(--cyan);
+}
+
+/* PHASE SECTIONS */
+.container { max-width:1120px; margin:0 auto; padding:0 20px; }
+.phase-block { padding:36px 0 8px; }
+.phase-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px; letter-spacing:3px; color:var(--gold);
+  background:linear-gradient(90deg, rgba(26,90,138,0.6), transparent);
+  border-left:4px solid var(--gold); padding:10px 18px;
+  border-radius:0 8px 8px 0; margin-bottom:6px;
+}
+.phase-sub { font-size:13px; color:#5a80a0; font-style:italic; padding:0 4px 18px; }
+
+/* DAY GRID */
+.day-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:12px; padding-bottom:16px;
+}
+.day-thumb {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px; padding:14px;
+  cursor:pointer; transition:all 0.2s;
+  position:relative; overflow:hidden;
+}
+.day-thumb:hover {
+  transform:translateY(-4px);
+  border-color:var(--cyan);
+  box-shadow:0 8px 24px rgba(0,194,212,0.15);
+}
+.day-thumb.rest { border-color:rgba(46,204,113,0.2); background:#0a1a10; }
+.day-thumb.rest:hover { border-color:var(--green); }
+.day-thumb.power { border-color:rgba(245,166,35,0.25); }
+.day-thumb.power:hover { border-color:var(--gold); }
+.day-thumb.done { opacity:0.5; }
+.day-thumb.done::after {
+  content:'✓'; position:absolute; top:8px; right:10px;
+  color:var(--green); font-size:16px; font-weight:700;
+}
+.thumb-num {
+  font-family:'Bebas Neue',sans-serif; font-size:32px;
+  color:var(--cyan); line-height:1;
+}
+.day-thumb.rest .thumb-num { color:var(--green); }
+.day-thumb.power .thumb-num { color:var(--gold); }
+.thumb-title { font-size:12px; font-weight:600; color:var(--white); margin-top:4px; line-height:1.3; }
+.thumb-focus {
+  font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+  color:#4a7090; margin-top:6px; font-family:'Barlow Condensed',sans-serif;
+}
+.day-thumb.rest .thumb-focus { color:#2a7050; }
+
+/* PROGRESS BAR */
+.progress-wrap { padding:24px 20px 0; max-width:1120px; margin:0 auto; }
+.progress-label { display:flex; justify-content:space-between; font-size:13px; color:#4a7090; margin-bottom:6px; }
+.progress-bar { background:rgba(255,255,255,0.06); border-radius:100px; height:8px; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--cyan),var(--gold)); border-radius:100px; transition:width 0.5s; }
+
+/* ===== DAY PAGE ===== */
+.day-header {
+  background:linear-gradient(135deg,#0c1e36,#112a45);
+  border-bottom:2px solid var(--cyan);
+  padding:28px 24px 24px;
+}
+.back-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(0,194,212,0.1); border:1px solid rgba(0,194,212,0.3);
+  color:var(--cyan); padding:7px 16px; border-radius:100px;
+  font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s;
+  letter-spacing:1px; text-transform:uppercase; margin-bottom:18px;
+  font-family:'Barlow Condensed',sans-serif;
+}
+.back-btn:hover { background:rgba(0,194,212,0.2); }
+.day-header-inner { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.day-meta-left h2 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(36px,8vw,64px); letter-spacing:3px;
+  color:var(--white); line-height:1;
+}
+.day-meta-left h2 span { color:var(--cyan); }
+.day-meta-left .day-subtitle {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px; letter-spacing:2px; color:var(--gold);
+  text-transform:uppercase; margin-top:4px;
+}
+.day-nav { display:flex; gap:10px; align-items:center; }
+.nav-btn {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
+  color:var(--text); padding:8px 16px; border-radius:8px;
+  font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s;
+  font-family:'Barlow Condensed',sans-serif; letter-spacing:1px;
+}
+.nav-btn:hover { border-color:var(--cyan); color:var(--cyan); }
+.nav-btn:disabled { opacity:0.3; cursor:not-allowed; }
+
+/* WARMUP BANNER */
+.warmup-banner {
+  background:linear-gradient(90deg,rgba(0,194,212,0.08),transparent);
+  border-left:3px solid var(--cyan); border-radius:0 8px 8px 0;
+  padding:12px 18px; margin:24px 0 0;
+  font-size:14px; color:#80b8cc;
+  display:flex; align-items:center; gap:10px;
+}
+
+/* EXERCISE CARDS */
+.exercises-list { padding:24px 0; }
+.ex-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px; margin-bottom:14px;
+  overflow:hidden; transition:border-color 0.2s;
+}
+.ex-card:hover { border-color:rgba(0,194,212,0.4); }
+.ex-card.rest-ex { background:#0a1a10; border-color:rgba(46,204,113,0.15); }
+.ex-top {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 20px; gap:16px; flex-wrap:wrap;
+}
+.ex-left { display:flex; align-items:center; gap:14px; flex:1; min-width:0; }
+.ex-icon { font-size:28px; flex-shrink:0; }
+.ex-name-wrap { min-width:0; }
+.ex-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px; font-weight:700; color:var(--white);
+  letter-spacing:0.5px;
+}
+.ex-sets-badge {
+  display:inline-block; background:rgba(245,166,35,0.15);
+  border:1px solid rgba(245,166,35,0.35); color:var(--gold);
+  font-size:12px; font-weight:700; letter-spacing:1.5px;
+  padding:3px 12px; border-radius:100px; margin-top:4px;
+  font-family:'Barlow Condensed',sans-serif;
+}
+.ex-video-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(255,0,0,0.1); border:1px solid rgba(255,80,80,0.35);
+  color:#ff6060; padding:7px 14px; border-radius:8px;
+  font-size:12px; font-weight:700; text-decoration:none;
+  transition:all 0.2s; white-space:nowrap;
+  font-family:'Barlow Condensed',sans-serif; letter-spacing:1px;
+  flex-shrink:0;
+}
+.ex-video-btn:hover { background:rgba(255,0,0,0.2); border-color:#ff6060; }
+.ex-desc {
+  padding:0 20px 16px;
+  font-size:14px; color:#8aaccc; line-height:1.7;
+  border-top:1px solid rgba(255,255,255,0.04);
+  padding-top:12px;
+}
+.ex-tip {
+  display:inline-block; background:rgba(0,194,212,0.08);
+  border-left:2px solid var(--cyan); padding:6px 12px;
+  border-radius:0 6px 6px 0; font-size:13px; color:#70a8c0;
+  margin-top:8px; font-style:italic;
+}
+
+/* TIP BOX */
+.day-tip {
+  background:rgba(245,166,35,0.07);
+  border:1px solid rgba(245,166,35,0.2);
+  border-radius:10px; padding:14px 18px; margin-top:8px;
+  font-size:14px; color:#c8a060;
+}
+.day-tip strong { color:var(--gold); }
+
+/* MARK DONE */
+.done-btn {
+  display:block; width:100%;
+  background:linear-gradient(135deg,var(--blue),#0e3d62);
+  border:2px solid var(--cyan); color:var(--white);
+  font-family:'Bebas Neue',sans-serif; font-size:22px;
+  letter-spacing:3px; padding:16px; border-radius:12px;
+  cursor:pointer; transition:all 0.2s; margin-top:24px;
+}
+.done-btn:hover { background:linear-gradient(135deg,#1a6a9a,#1a4d72); transform:translateY(-2px); }
+.done-btn.is-done { background:linear-gradient(135deg,#1a4d2a,#0d3018); border-color:var(--green); }
+
+footer.day-footer {
+  text-align:center; padding:40px 24px 32px;
+  font-size:12px; color:#2a4060;
+}
+
+@media(max-width:600px){
+  .day-grid{grid-template-columns:repeat(3,1fr);}
+  .ex-top{flex-direction:column; align-items:flex-start;}
+  .day-header-inner{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================= OVERVIEW PAGE ============================= -->
+<div id="overview-page">
+  <header class="main-header">
+    <span class="sail-icon">⛵</span>
+    <h1>40-TAGE<br><em>TRAININGSPLAN</em></h1>
+    <div class="tagline">Flying Dutchman WM · Kraftaufbau · Home-Gym</div>
+    <div class="pills">
+      <span class="pill">🏋️ 3–4× / Woche</span>
+      <span class="pill">⏱ ~60 Min</span>
+      <span class="pill">🏠 Langhantel · KH · Klimmzug · KB · Rolle</span>
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Fortschritt</span>
+      <span id="progress-text">0 / 40 Tage</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="container">
+    <div class="phase-block">
+      <div class="phase-title">⚓ PHASE 1 — KRAFTBASIS (Tage 1–14)</div>
+      <div class="phase-sub">Grundlagen legen. Technik festigen. Moderate Intensität, hohes Volumen. RPE 6–7.</div>
+      <div class="day-grid" id="grid-phase1"></div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-title">🌊 PHASE 2 — INTENSIVIERUNG (Tage 15–28)</div>
+      <div class="phase-sub">Gewichte steigern (+5–10%). Kürzere Pausen. Segler-Verbundübungen betonen. RPE 7–8.</div>
+      <div class="day-grid" id="grid-phase2"></div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-title">🏆 PHASE 3 — POWER & TAPERING (Tage 29–40)</div>
+      <div class="phase-sub">Maximalkraft & Power. Letzten 3 Tage leicht erholen. RPE 8–9 → 5.</div>
+      <div class="day-grid" id="grid-phase3"></div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:40px 20px 28px;font-size:12px;color:#2a4060;">
+    Klicke auf einen Tag für Details und Übungsvideos · Fortschritt wird lokal gespeichert
+  </footer>
+</div>
+
+<!-- ============================= DAY PAGE ============================= -->
+<div id="day-page">
+  <div class="day-header">
+    <button class="back-btn" onclick="showOverview()">← Zurück zur Übersicht</button>
+    <div class="day-header-inner">
+      <div class="day-meta-left">
+        <h2><span id="dp-daynum">TAG 1</span></h2>
+        <div class="day-subtitle" id="dp-title">Titel</div>
+      </div>
+      <div class="day-nav">
+        <button class="nav-btn" id="btn-prev" onclick="navigateDay(-1)">◀ Vorheriger</button>
+        <button class="nav-btn" id="btn-next" onclick="navigateDay(1)">Nächster ▶</button>
+      </div>
+    </div>
+    <div class="warmup-banner">
+      🔥 <strong>Warm-up:</strong>&nbsp; 5–8 Min leichtes Cardio (Rolle / Seilspringen) + Schulter- und Hüftmobilisation · Cool-down: 5 Min Dehnen
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="exercises-list" id="dp-exercises"></div>
+    <div id="dp-tip"></div>
+    <button class="done-btn" id="dp-done-btn" onclick="toggleDone()">✓ TAG ALS ERLEDIGT MARKIEREN</button>
+  </div>
+
+  <footer class="day-footer">Flying Dutchman WM Vorbereitung · Alle Videolinks führen zu YouTube</footer>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const DAYS = [
+  {
+    day:1, type:"train", focus:"Oberkörper",
+    title:"Oberkörper Kraft A",
+    tip:"Fokus auf saubere Technik. Pause 90–120 Sek zwischen Sätzen. RPE 6–7.",
+    exercises:[
+      { icon:"🏋️", name:"Klimmzüge (Übergriff, Schulterbreite)", sets:"4×6–8",
+        desc:"Hände schulterbreit im Übergriff. Aus dem Hang die Schulterblätter erst zusammenziehen, dann Ellbogen zur Hüfte führen bis Kinn über die Stange kommt. Kontrolliert senken.",
+        video:"https://www.youtube.com/watch?v=eGo4IYlbE5g", tip:"Kein Schwingen – volle Kontrolle!" },
+      { icon:"🔱", name:"Langhantel-Schulterdrücken (OHP)", sets:"3×8",
+        desc:"Stehend oder sitzend, Stange auf Schulterhöhe Übergriff. Stange gerade über den Kopf drücken bis Arme gestreckt, Ellbogen leicht gebeugt oben. Kern anspannen.",
+        video:"https://www.youtube.com/watch?v=2yjwXTZQDDI", tip:"Kopf beim Hochdrücken leicht zurückweichen lassen." },
+      { icon:"💪", name:"Kurzhantel-Rudern einarmig", sets:"3×10 je Seite",
+        desc:"Eine Hand und Knie auf Bank stützen. Kurzhantel zur Hüfte ziehen, Ellbogen eng am Körper, Schulterblatt am Ende einziehen. Rücken gerade halten.",
+        video:"https://www.youtube.com/watch?v=DMo3HJoawmU", tip:"Zug aus dem Rücken, nicht aus dem Bizeps." },
+      { icon:"⬇️", name:"Dips (Stuhl oder Stange)", sets:"3×10",
+        desc:"Hände schulterbreit auf Stuhlkanten oder Parallelstangen. Körper senken bis Ellbogen 90°, dann hochdrücken. Leicht nach vorne lehnen für mehr Brustanteil.",
+        video:"https://www.youtube.com/watch?v=2z8JmcrW-As", tip:"Schultern nicht hochziehen – tief und kontrolliert." },
+      { icon:"🎯", name:"Kettlebell Farmer's Carry", sets:"3×30m",
+        desc:"Schwere Kettlebells in beiden Händen, Schultern zurück und unten, Kern hart anspannen. Aufrecht gehen ohne Schwingen oder seitliches Kippen. Griffkraft und Core-Stabilität.",
+        video:"https://www.youtube.com/watch?v=Fkzk_RqlYig", tip:"So schwer wie möglich – Griffkraft ist Segler-Gold." },
+    ]
+  },
+  {
+    day:2, type:"rest", focus:"Erholung",
+    title:"Aktive Erholung",
+    tip:"Keine Erschöpfung – Ziel ist Durchblutung und Mobilisation.",
+    exercises:[
+      { icon:"🚴", name:"Fahrradrolle – lockeres Z1", sets:"20 Min",
+        desc:"Sehr lockeres Tempo, kaum Widerstand. Zone 1: Herzfrequenz unter 60% Maximum. Locker plaudern können. Dient der Durchblutung und beschleunigt Regeneration.",
+        video:"https://www.youtube.com/watch?v=Ri0qBiE-Nf8", tip:"Keine Intensität – Erholung ist das Ziel." },
+      { icon:"🔄", name:"Schulter-Mobilisation", sets:"10 Min",
+        desc:"Schulterkreisen, Arm Crosses, Doorway Stretch, Band Pull-Aparts (oder mit Handtuch). Wichtig für Segler: Schultergelenk braucht maximale Mobilität.",
+        video:"https://www.youtube.com/watch?v=yCYPmTdgFMU", tip:"Langsam und bewusst dehnen." },
+      { icon:"🧘", name:"Rumpf-Dehnen / Yoga-Sequenz", sets:"15 Min",
+        desc:"Cat-Cow, Hüftbeuger-Dehnung, Piriformis-Stretch, Thoraxrotation. Hüft- und Rumpfmobilität für die Trapezposition beim Segeln.",
+        video:"https://www.youtube.com/watch?v=4pKly2JojMw", tip:"Tief atmen – parasympathisches Nervensystem aktivieren." },
+    ]
+  },
+  {
+    day:3, type:"train", focus:"Unterkörper & Core",
+    title:"Unterkörper & Core A",
+    tip:"Kniebeuge-Tiefe beachten. Trapezposition = Knie dauerhaft gebeugt unter Last. RPE 6–7.",
+    exercises:[
+      { icon:"🦵", name:"Langhantel-Kniebeuge (Back Squat)", sets:"4×8",
+        desc:"Stange auf dem oberen Rücken, Füße schulterbreit leicht nach außen. Knie verfolgen Zehenrichtung, tief bis Oberschenkel parallel. Aus den Fersen hochdrücken.",
+        video:"https://www.youtube.com/watch?v=ultWZbUMPL8", tip:"Brustbein hoch – Rücken nie runden." },
+      { icon:"🏋️", name:"Rumänisches Kreuzheben (RDL)", sets:"3×10",
+        desc:"Langhantel oder Kurzhanteln. Hüfte nach hinten schieben, Rücken gerade, Stange eng am Körper entlang Schienen. Hamstrings spüren bis leichter Zug. Dann hoch.",
+        video:"https://www.youtube.com/watch?v=JCXUYuzwNrM", tip:"Kein Buckeln – Bewegung kommt aus der Hüfte." },
+      { icon:"🚶", name:"Ausfallschritte vorwärts (Kurzhanteln)", sets:"3×12 je Bein",
+        desc:"Großen Schritt vor, hinteres Knie senkt fast zum Boden. Vorderes Knie bleibt über dem Fuß. Beide Hanteln in den Seiten. Kontrolliert ab- und aufrichten.",
+        video:"https://www.youtube.com/watch?v=D7KaRcUTQeE", tip:"Rumpf aufrecht – kein Vorbeugen." },
+      { icon:"🧱", name:"Plank Variationen", sets:"3×45 Sek",
+        desc:"Unterarm-Plank: Körper Brett-gerade, Hüfte nicht hängen oder hochheben. Nach je 15 Sek auf Seite drehen für Side Plank. Schulterblätter aktiv nach unten halten.",
+        video:"https://www.youtube.com/watch?v=ASdvN_XEl_c", tip:"Gluteus anspannen und tief atmen." },
+      { icon:"🌊", name:"Hollow Body Hold", sets:"3×30 Sek",
+        desc:"Rückenlage, Arme über Kopf gestreckt, Beine leicht angehoben. Lendenwirbelsäule flach auf den Boden drücken. Bauch ausatmen und halten. Basis für Segel-Core-Kraft.",
+        video:"https://www.youtube.com/watch?v=Rp4KgFSFNic", tip:"Je flacher die Beine, desto schwerer." },
+    ]
+  },
+  {
+    day:4, type:"rest", focus:"Ruhetag",
+    title:"Vollständiger Ruhetag",
+    tip:"Kein Training. Für Regeneration, Schlaf und ausreichend Essen sorgen.",
+    exercises:[
+      { icon:"😴", name:"Spaziergang / lockeres Stretching", sets:"30–45 Min optional",
+        desc:"Falls du dich gut fühlst: 30 Min Spaziergang an der frischen Luft. Kein Leistungsdruck. Schultern lockern, tief atmen.",
+        video:"https://www.youtube.com/watch?v=qULTwquOuT4", tip:"Schlaf ist die wichtigste Regenerationsmaßnahme." },
+    ]
+  },
+  {
+    day:5, type:"cardio", focus:"Cardio",
+    title:"Aerobe Basis – Fahrradrolle",
+    tip:"Zone 2 = 60–70% maximale Herzfrequenz. Du kannst noch sprechen, aber nicht singen.",
+    exercises:[
+      { icon:"🚴", name:"Fahrradrolle Warm-up", sets:"5 Min Z1",
+        desc:"Ganz locker einfahren, Widerstand minimal. Beine lockern, Atemfrequenz langsam steigern.",
+        video:"https://www.youtube.com/watch?v=Ri0qBiE-Nf8", tip:"" },
+      { icon:"💨", name:"Gleichmäßig Zone 2 fahren", sets:"40 Min",
+        desc:"Kadenz 80–90 rpm, moderater Widerstand. Herzfrequenz konstant in Z2 halten. Mentale Stärke trainieren – genau wie bei einer langen Regatta bei Leichtwind.",
+        video:"https://www.youtube.com/watch?v=4oThsFbKMgE", tip:"Nasal atmen wenn möglich – trainiert Atemeffizienz." },
+      { icon:"❄️", name:"Cool-down", sets:"5 Min",
+        desc:"Widerstand reduzieren, Kadenz halten. Herzfrequenz langsam absenken. Danach Beine kurz stretchen.",
+        video:"", tip:"" },
+    ]
+  },
+  {
+    day:6, type:"train", focus:"Oberkörper",
+    title:"Oberkörper Kraft B",
+    tip:"Variation zu Tag 1. Untergriff-Klimmzüge betonen den Bizeps stärker. RPE 6–7.",
+    exercises:[
+      { icon:"💪", name:"Klimmzüge (Untergriff, enger Griff)", sets:"4×6–8",
+        desc:"Untergriff schulterbreit oder enger. Bizeps aktiver als beim Übergriff. Gleiches Prinzip: Schulterblätter zuerst, dann Ellbogen zum Körper. Letzte Wiederholung: Kinn klar über Stange.",
+        video:"https://www.youtube.com/watch?v=eGo4IYlbE5g", tip:"Viele Segler sind hier stärker als beim Übergriff." },
+      { icon:"🏋️", name:"Kurzhantel Bankdrücken", sets:"3×10",
+        desc:"Auf Bank oder Boden (Floor Press). Kurzhanteln auf Brusthöhe, Ellbogen 45–75° vom Körper. Gleichmäßig hochdrücken, kurz oben halten. Ermöglicht größere Bewegungsfreiheit als Langhantel.",
+        video:"https://www.youtube.com/watch?v=QsYre__-aro", tip:"Schulterblätter in die Bank drücken." },
+      { icon:"⚓", name:"Langhantel-Rudern im Stehen (Pendlay Row)", sets:"3×8",
+        desc:"Rücken waagerecht zum Boden, Stange vom Boden explosiv zur Bauch ziehen. Jede Wiederholung kurz auf dem Boden ablegen. Aktiviert gesamte hintere Muskelkette.",
+        video:"https://www.youtube.com/watch?v=kG_1eBe0xUA", tip:"Explosiv hoch, kontrolliert runter." },
+      { icon:"🔱", name:"Seitliches Schulterdrücken (Lateral Raise)", sets:"3×12",
+        desc:"Kurzhanteln seitlich bis Schulterhöhe heben, kleine Pinkyfinger leicht nach oben drehen. Nicht schwingen. Deltoideus medialis – wichtig für Stabilitität beim Schoten dicht.",
+        video:"https://www.youtube.com/watch?v=3VcKaXpzqRo", tip:"Leichtes Gewicht, saubere Form." },
+      { icon:"🎯", name:"Kettlebell Swing beidarmig", sets:"3×15",
+        desc:"Füße schulterbreit, KB zwischen den Beinen. Hüftstoß nach vorne treibt die KB bis Schulternhöhe. Rücken gerade, Knie leicht gebeugt. Nicht mit den Armen ziehen – Kraft kommt von der Hüfte.",
+        video:"https://www.youtube.com/watch?v=YSxHifyI6s8", tip:"Der Swing trainiert die Posterior Chain perfekt für Segler." },
+    ]
+  },
+  {
+    day:7, type:"rest", focus:"Ruhetag",
+    title:"Ruhetag – Woche 1 fertig!",
+    tip:"Woche 1 abgeschlossen – top! Foam Rolling und Massage beschleunigen die Erholung.",
+    exercises:[
+      { icon:"🛁", name:"Foam Rolling / Selbstmassage", sets:"15–20 Min",
+        desc:"Rücken, Gesäß, Oberschenkel, Wade. Langsam über druckempfindliche Stellen rollen und 20–30 Sek halten. Fördert Durchblutung und löst Verklebungen.",
+        video:"https://www.youtube.com/watch?v=ypI-hv8JNBE", tip:"Besonders Brustwirbelsäule und Hüftbeuger bei Seglern." },
+    ]
+  },
+  {
+    day:8, type:"train", focus:"Ganzkörper",
+    title:"Ganzkörper Compound A",
+    tip:"Kreuzheben als Königsübung. Warm-up Sätze nicht auslassen. RPE 7.",
+    exercises:[
+      { icon:"⚡", name:"Langhantel-Kreuzheben (Deadlift)", sets:"4×5",
+        desc:"Füße hüftbreit, Stange über Mittelfuß. Hüfte senken, Rücken gerade, Stange ziehen bis aufrecht. Gluteus anspannen oben. Kontrolliert absetzen. Die wichtigste Übung für Segler.",
+        video:"https://www.youtube.com/watch?v=AweC3UaM14o", tip:"Stange körpernah – nie vor dem Körper." },
+      { icon:"🔱", name:"Push-Press (Langhantel)", sets:"3×8",
+        desc:"Kurzes Einfedern der Knie, dann explosiv hoch + Langhantel über Kopf drücken. Mehr Gewicht als reines OHP möglich. Trainiert explosiven Kraft-Transfer von Beinen zu Schultern.",
+        video:"https://www.youtube.com/watch?v=iaBVSJm78ko", tip:"Kernspannung beim Ausstoßen – kein Hohlkreuz." },
+      { icon:"🏋️", name:"Klimmzüge breiter Griff gewichtet", sets:"3×6",
+        desc:"Breiterer Übergriff als Schulterbreite, Zusatzgewicht wenn möglich (Weste/Gürtel). Breiterer Latissimus-Fokus. Vorbereitung für das Einholen des Hauptsegels.",
+        video:"https://www.youtube.com/watch?v=eGo4IYlbE5g", tip:"Wenn kein Zusatzgewicht: mit Pause oben (2 Sek) erschwerst du." },
+      { icon:"🫀", name:"Goblet Kniebeuge (Kettlebell)", sets:"3×12",
+        desc:"KB vor der Brust mit beiden Händen halten. Tiefe Kniebeuge, Ellbogen innen an den Knien führen für tiefere Position. Aufrecht bleiben. Gut für Mobilität und Core-Aktivierung.",
+        video:"https://www.youtube.com/watch?v=MxsFDhcyFyE", tip:"Perfekte Technik-Kniebeuge – auch für Anfänger ideal." },
+      { icon:"🔄", name:"Pallof Press (KB oder Widerstandsband)", sets:"3×12 je Seite",
+        desc:"Seitlich zur Verankerung stehen. KB/Band vor die Brust ziehen und dann gerade herausdrücken – Rumpf hält gegen die Rotation. Wichtigste Anti-Rotations-Übung für Segler.",
+        video:"https://www.youtube.com/watch?v=AH_QZLm_0-s", tip:"Je weiter du vom Verankerungspunkt entfernt bist, desto schwerer." },
+    ]
+  },
+  {
+    day:9, type:"rest", focus:"Erholung",
+    title:"Aktive Erholung",
+    tip:"Locker halten – kein Leistungsdruck.",
+    exercises:[
+      { icon:"🚴", name:"Fahrradrolle locker", sets:"25 Min Z1",
+        desc:"Sehr locker, kaum Widerstand. Beine ausfahren nach dem gestrigen Ganzkörper-Tag.",
+        video:"https://www.youtube.com/watch?v=Ri0qBiE-Nf8", tip:"" },
+      { icon:"🦵", name:"Hüft-Mobilisation Routine", sets:"10 Min",
+        desc:"90/90 Hip Stretch, Pigeon Pose, Hip Flexor Lunge Stretch, Leg Swings. Hüftmobilität ist entscheidend für Trapezposition und Kniebeuge.",
+        video:"https://www.youtube.com/watch?v=vVZ45GqDOmA", tip:"" },
+    ]
+  },
+  {
+    day:10, type:"train", focus:"Segler-Spezifisch",
+    title:"Segler-Spezifisch A",
+    tip:"Diese Einheit ist direkt auf Flying Dutchman-Bewegungen abgestimmt. RPE 7.",
+    exercises:[
+      { icon:"🎯", name:"Face Pulls (Band oder KB)", sets:"4×15",
+        desc:"Zugpunkt auf Augenhöhe, Hände zum Gesicht ziehen mit Außenrotation der Schultern am Ende. Trainiert Rotatorenmanschette und hintere Schulter. Beugt Segler-Schulterprobleme vor.",
+        video:"https://www.youtube.com/watch?v=rep-qVOkqgk", tip:"Diese Übung oft vernachlässigt – absolut wichtig!" },
+      { icon:"💪", name:"Einarmiges Rudern schwer", sets:"4×8 je Seite",
+        desc:"Bank oder Knieauflage. Schweres Gewicht, volle Range of Motion. Schulterblatt am Ende maximal einziehen. Simuliert das Einholen der Schot am Boot.",
+        video:"https://www.youtube.com/watch?v=DMo3HJoawmU", tip:"Letzte 2 Sätze sollten wirklich schwer sein." },
+      { icon:"⚡", name:"Turkish Get-up (Kettlebell)", sets:"3×4 je Seite",
+        desc:"KB in einer Hand senkrecht halten, langsam vom Liegen zum Stehen kommen ohne KB zu kippen. 7 Bewegungsschritte. Trainiert Schulter-Stabilität und gesamte Körperkoordination.",
+        video:"https://www.youtube.com/watch?v=0bWRPC49-KI", tip:"Langsam! Qualität vor Gewicht." },
+      { icon:"🌊", name:"Side Plank mit Rotation", sets:"3×12 je Seite",
+        desc:"Side Plank Position halten, oberen Arm unter den Körper rotieren und zurück. Kombiniert laterale Rumpfkraft mit Rotation – exakt was beim Einreffeln des Segels gebraucht wird.",
+        video:"https://www.youtube.com/watch?v=WlhVOKxUbIM", tip:"Hüfte hoch halten – nicht durchhängen." },
+      { icon:"✊", name:"Unterarm-Curls (Griffkraft)", sets:"3×20",
+        desc:"Kurzhantel oder Langhantel auf Oberschenkel, Handgelenk nach oben curlen. Dann umdrehen: Reverse Curl. Unterarmstärke ist beim Segelmanöver unter Last entscheidend.",
+        video:"https://www.youtube.com/watch?v=_kFeEAFcWoQ", tip:"Auch einfach eine Hantel 60 Sek halten – isometrisch." },
+    ]
+  },
+  {
+    day:11, type:"rest", focus:"Ruhetag",
+    title:"Ruhetag",
+    tip:"Regeneration ist Training. Heute nichts leisten – einfach erholen.",
+    exercises:[
+      { icon:"🛁", name:"Spaziergang / Yoga / Stretching", sets:"30 Min optional",
+        desc:"Wenn du magst: entspannte Yoga-Routine oder 30 Min Spazieren. Keine Intensität.",
+        video:"https://www.youtube.com/watch?v=4pKly2JojMw", tip:"" },
+    ]
+  },
+  {
+    day:12, type:"cardio", focus:"Intervalle",
+    title:"Intervalle – Fahrradrolle",
+    tip:"Erste intensive Intervall-Einheit. Zone 4 = Unterhaltung kaum möglich, aber kein Sprint.",
+    exercises:[
+      { icon:"🔥", name:"Warm-up locker", sets:"8 Min Z1–Z2",
+        desc:"Kadenz aufbauen, Widerstand langsam steigern. Atemwege und Muskeln vorbereiten.",
+        video:"", tip:"" },
+      { icon:"⚡", name:"4× 4 Min Zone 4 / 3 Min Zone 1 Pause", sets:"4 Intervalle",
+        desc:"Zone 4: 80–90% maximale Herzfrequenz oder RPE 7–8. Kadenz hoch halten. 3 Min sehr locker erholen. Dieser Trainingsreiz verbessert VO2max und Schwellenleistung.",
+        video:"https://www.youtube.com/watch?v=k90eSf3XNlA", tip:"Gleichmäßige Leistung über alle 4 Intervalle." },
+      { icon:"❄️", name:"Cool-down", sets:"5 Min locker",
+        desc:"Widerstand runter, lockeres Treten bis Herzfrequenz unter 120 bpm. Dann Beine stretchen.",
+        video:"", tip:"" },
+    ]
+  },
+  {
+    day:13, type:"train", focus:"Unterkörper & Core",
+    title:"Unterkörper & Core B",
+    tip:"Front Squat trainiert aufrechte Körperhaltung – ideal für Trapez-Simulation. RPE 7.",
+    exercises:[
+      { icon:"🦵", name:"Front Squat (Langhantel)", sets:"4×6",
+        desc:"Stange vor den Schultern (Clean-Rack oder gekreuzte Arme). Ellbogen hoch, Rücken aufrecht. Tief in die Kniebeuge, Knie weit raus. Weniger Gewicht als Back Squat – mehr Core-Arbeit.",
+        video:"https://www.youtube.com/watch?v=tlfahPMcMYE", tip:"Ellbogen hoch ist das Wichtigste beim Front Squat." },
+      { icon:"🪜", name:"Step-ups mit Kurzhanteln", sets:"3×10 je Bein",
+        desc:"Auf Stuhl oder stabile Box. Ganzes Gewicht auf das vordere Bein, nachfolgendes Bein hängt. Einbeinige Kniestreckung. Trainiert Gleichgewicht und unilaterale Kraft.",
+        video:"https://www.youtube.com/watch?v=dQqApCGd5Ss", tip:"Je höher die Box, desto mehr Gesäß-Anteil." },
+      { icon:"🎯", name:"Nordic Hamstring Curl", sets:"3×6",
+        desc:"Füße fixieren (unter Langhantelstange oder Partner hält). Knie auf Matte, langsam nach vorne fallen – Hamstrings bremsen die Bewegung exzentrisch ab. Eine der effektivsten Hamstring-Übungen.",
+        video:"https://www.youtube.com/watch?v=1NSc0L_6VrY", tip:"Am Anfang Hände zum Abfangen benutzen." },
+      { icon:"🐉", name:"Dragon Flag Progression", sets:"3×6–8",
+        desc:"Auf Bank liegen, Stange über Kopf greifen. Beine und Rumpf als Brett gerade halten, langsam senken. Extreme Core-Übung. Anfänger: Beine gebeugt halten.",
+        video:"https://www.youtube.com/watch?v=pvz7k5gO-DE", tip:"Einer der besten Core-Übungen überhaupt." },
+      { icon:"↔️", name:"Seitliche Lunges (Lateral Lunge)", sets:"3×10 je Seite",
+        desc:"Großen Schritt zur Seite, Knie des Stützbeins beugt sich tief, anderes Bein bleibt gestreckt. Adduktoren und Gluteus medius werden stark gefordert – wichtig für Gleichgewicht am Boot.",
+        video:"https://www.youtube.com/watch?v=gwLzBJYoWlI", tip:"Zehen leicht nach außen zeigen beim Seitschritt." },
+    ]
+  },
+  {
+    day:14, type:"rest", focus:"Ruhetag",
+    title:"Ruhetag – Phase 1 abgeschlossen!",
+    tip:"Fantastisch – 2 Wochen Training fertig! Nächste Woche steigen wir die Gewichte. Erhol dich gut.",
+    exercises:[
+      { icon:"🛁", name:"Regeneration / Massage / Sauna", sets:"Komplett erholen",
+        desc:"Heute alles was Erholung fördert: Massage, Sauna, viel Trinken, früh schlafen. Der Körper wächst in der Erholung, nicht beim Training.",
+        video:"", tip:"" },
+    ]
+  },
+
+  // PHASE 2
+  {
+    day:15, type:"train", focus:"Kraft+",
+    title:"Oberkörper Intensiv A",
+    tip:"+5–10% Gewicht gegenüber Woche 1. Pausen auf 2 Min erhöhen. RPE 7–8.",
+    exercises:[
+      { icon:"🏋️", name:"Klimmzüge gewichtet (Gürtel/Weste)", sets:"5×5",
+        desc:"Zusatzgewicht am Gürtel oder in Weste. Übergriff schulterbreit. 5 Sätze×5 Wiederholungen = klassisches Kraftprotokoll. Volle Streckung unten, Kinn über Stange oben.",
+        video:"https://www.youtube.com/watch?v=eGo4IYlbE5g", tip:"Falls kein Zusatzgewicht: 5×5 mit Pause (3 Sek oben halten)." },
+      { icon:"🔱", name:"Langhantel-Schulterdrücken (OHP) schwer", sets:"4×6",
+        desc:"Gewicht gegenüber Phase 1 erhöhen. 4 Sätze×6 Wiederholungen. Stehend für mehr Core-Aktivierung. Wichtig: keine Hyperextension im Lendenbereich.",
+        video:"https://www.youtube.com/watch?v=2yjwXTZQDDI", tip:"Kern hart wie Stein während der ganzen Bewegung." },
+      { icon:"⚡", name:"Chest-to-Bar Klimmzüge", sets:"3×5",
+        desc:"Wie normale Klimmzüge aber Brust berührt die Stange. Viel größere Bewegungsamplitude. Skalierung: Band-Unterstützung oder normale Klimmzüge mit Pause oben.",
+        video:"https://www.youtube.com/watch?v=7sqon2_Q_-E", tip:"Schulterblätter maximal einziehen am höchsten Punkt." },
+      { icon:"💪", name:"Kurzhantel-Rudern schwer", sets:"4×8",
+        desc:"Schwerstes mögliches Gewicht bei sauberer Form. Einarmig auf Bank gestützt. Schulterblatt-Retraktions-Amplitude voll ausnutzen.",
+        video:"https://www.youtube.com/watch?v=DMo3HJoawmU", tip:"Letzter Satz: Maximale Konzentration." },
+      { icon:"🎯", name:"Kettlebell Swing schwer", sets:"4×12",
+        desc:"Schweres Gewicht, explosiver Hüftstoß. Die Kraft der Hüftextension bestimmt die Höhe – nicht die Arme. Kern bei jeder Wiederholung maximal anspannen.",
+        video:"https://www.youtube.com/watch?v=YSxHifyI6s8", tip:"Am höchsten Punkt: Glutes anspannen wie ein Brett." },
+    ]
+  },
+  {
+    day:16, type:"cardio", focus:"Cardio",
+    title:"Fahrradrolle – Steady State",
+    tip:"Aerobe Basis ausbauen. Zone 2 bleibt das Fundament jeder Ausdauer.",
+    exercises:[
+      { icon:"🚴", name:"Zone 2 Ausdauer", sets:"45 Min",
+        desc:"5 Min einfahren Z1, dann 35 Min gleichmäßig Z2 (60–70% HFmax), 5 Min ausfahren. Konstante Kadenz 85–95 rpm. Das Fundament der Regatta-Ausdauer.",
+        video:"https://www.youtube.com/watch?v=4oThsFbKMgE", tip:"Podcast oder Musik – macht die Zeit kürzer." },
+    ]
+  },
+  {
+    day:17, type:"train", focus:"Unterkörper Power",
+    title:"Unterkörper Power A",
+    tip:"Explosive Bewegungen werden eingeführt. Power = Kraft × Geschwindigkeit. RPE 7–8.",
+    exercises:[
+      { icon:"🦵", name:"Kniebeuge Langhantel schwer", sets:"5×5",
+        desc:"5er-Protokoll: schweres Gewicht, Ausführung wie immer sauber. Zwischen Sätzen 2–3 Min Pause. Das Basisprotokoll für Maximalkraft-Entwicklung.",
+        video:"https://www.youtube.com/watch?v=ultWZbUMPL8", tip:"Trage ein Trainingsprotokoll – Progression sichtbar machen." },
+      { icon:"⚡", name:"Box Jumps / Sprünge", sets:"4×5",
+        desc:"Von der Stelle oder mit kleinem Anlauf auf Box oder Boden springen. Volle Streckung von Knöchel, Knie und Hüfte beim Absprung. Weich landen, Knie beugen. Trainiert explosiven Kraft-Einsatz.",
+        video:"https://www.youtube.com/watch?v=52r_Ul5k03g", tip:"Frisch am Anfang der Einheit ausführen – kein Ermüdungstraining." },
+      { icon:"🏋️", name:"Rumänisches Kreuzheben schwer", sets:"4×8",
+        desc:"Gewicht erhöhen gegenüber Phase 1. Hamstrings arbeiten intensiv. Langsam absenken (3 Sek), explosiv hochkommen.",
+        video:"https://www.youtube.com/watch?v=JCXUYuzwNrM", tip:"Vollständige Hüftstreckung oben." },
+      { icon:"↔️", name:"Cossack Squat (Kurzhantel)", sets:"3×10 je Seite",
+        desc:"Füße sehr weit auseinander. Seitlich tief in die Kniebeuge auf einem Bein, anderes Bein gerade gestreckt. Tiefe Adduktor-Dehnung am unteren Punkt. Sehr gut für Hüftmobilität.",
+        video:"https://www.youtube.com/watch?v=tpczTeSkHz0", tip:"Ferse auf dem gestreckten Bein bleibt am Boden." },
+      { icon:"🧱", name:"Plank mit Gewichtsscheibe", sets:"3×45 Sek",
+        desc:"Unterarm-Plank, Trainingspartner oder du selbst legst Gewichtsscheibe auf den Rücken. Hüfte stabil halten, nicht absacken. Weiter atmen.",
+        video:"https://www.youtube.com/watch?v=ASdvN_XEl_c", tip:"10–20 kg Scheibe erhöht den Core-Reiz enorm." },
+    ]
+  },
+  {
+    day:18, type:"rest", focus:"Erholung",
+    title:"Aktive Erholung",
+    tip:"Leicht halten – Muskeln brauchen nach den schweren Tagen Erholung.",
+    exercises:[
+      { icon:"🚴", name:"Fahrradrolle locker", sets:"20 Min Z1",
+        desc:"Sehr lockeres Ausfahren. Widerstand minimal. Fördert Durchblutung in den Beinen nach den Squats.",
+        video:"https://www.youtube.com/watch?v=Ri0qBiE-Nf8", tip:"" },
+      { icon:"🔄", name:"Schulter + Hüft-Mobilisation", sets:"15 Min",
+        desc:"Kombination aus Schulterkreisen, Band-Pulls, Hip 90/90, Pigeon Pose. Alles was in Phase 2 besonders beansprucht wird.",
+        video:"https://www.youtube.com/watch?v=yCYPmTdgFMU", tip:"" },
+    ]
+  },
+  {
+    day:19, type:"train", focus:"Segler-Spezifisch",
+    title:"Segler-Spezifisch B",
+    tip:"Rotationskraft und explosiver Zug – direkte Übersetzung aufs Boot. RPE 7–8.",
+    exercises:[
+      { icon:"⚓", name:"Langhantel-Rudern Übergriff (Barbell Row)", sets:"4×8",
+        desc:"Hüfte 45° vorgeneigt, Stange im Übergriff zur Bauch/Brust ziehen. Ellbogen nah am Körper. Schulterblätter zusammenziehen. Stärkste Rücken-Zugübung mit Langhantel.",
+        video:"https://www.youtube.com/watch?v=FWJR5Ve8bnQ", tip:"Rücken auf keinen Fall runden – Gewicht reduzieren wenn nötig." },
+      { icon:"⚡", name:"Klimmzüge explosiv (Muscle-up Vorbereitung)", sets:"4×5",
+        desc:"Klimmzug mit maximal explosivem Zug – Ziel: Stange auf Bauchnabelhöhe ziehen. Vorbereitung für den Übergang zum Muscle-up. Trainiert Power-Zug wie beim Festhalten in Böe.",
+        video:"https://www.youtube.com/watch?v=7sqon2_Q_-E", tip:"Lass los am höchsten Punkt und greif wieder – wenn möglich." },
+      { icon:"🎯", name:"Suitcase Carry (Kettlebell)", sets:"4×30m je Seite",
+        desc:"Nur eine schwere KB in einer Hand halten, aufrecht gehen ohne seitliches Kippen. Quadratus lumborum und Core stabilisieren. Simuliert asymmetrische Lasten am Boot.",
+        video:"https://www.youtube.com/watch?v=Fkzk_RqlYig", tip:"Hüfte exakt waagerecht halten – kein Ausweichen." },
+      { icon:"🔄", name:"Rotations-Woodchop (Kettlebell)", sets:"4×12 je Seite",
+        desc:"KB mit beiden Händen von Hüfthöhe diagonal über die Gegenschulter führen (und zurück). Rotationskraft des Rumpfes. Direkte Bewegung des Bom-Handlings und Wendemanövers.",
+        video:"https://www.youtube.com/watch?v=pAplQXvPyeQ", tip:"Kraft aus der Hüfte – nicht nur Schultern." },
+      { icon:"✊", name:"Handstand-Schulterdrücken an der Wand", sets:"3×5",
+        desc:"Handstand an Wand (Gesicht oder Rücken zur Wand). Kopf senken bis kurz vor Boden, hochdrücken. Extreme Schulter-Stärke. Anfänger: Pike Push-up als Alternative.",
+        video:"https://www.youtube.com/watch?v=9L2b2khySLE", tip:"Skalierung: Pike Push-up oder erhöhte Füße." },
+    ]
+  },
+  {
+    day:20, type:"rest", focus:"Ruhetag",
+    title:"Ruhetag",
+    tip:"Volle Erholung nach 3 intensiven Trainingstagen.",
+    exercises:[
+      { icon:"😴", name:"Komplette Erholung", sets:"–",
+        desc:"Heute nichts – außer Essen, Schlafen und viel Trinken. Kein Sport, keine Aktivität nötig.",
+        video:"", tip:"" },
+    ]
+  },
+  {
+    day:21, type:"cardio", focus:"Intervalle",
+    title:"Schwellen-Intervalle – Rolle",
+    tip:"VO2max Reize. Zone 4 an und über die anaerobe Schwelle.",
+    exercises:[
+      { icon:"🔥", name:"Warm-up", sets:"8 Min",
+        desc:"Locker einfahren, in den letzten 2 Min zwei kurze 20-Sek-Sprints einbauen um das System zu aktivieren.",
+        video:"", tip:"" },
+      { icon:"⚡", name:"6× 3 Min Zone 4 / 2 Min Zone 1 Pause", sets:"6 Intervalle",
+        desc:"Zone 4: 85–92% HFmax. Kadenz konstant. Kurze 2 Min Pause – nicht vollständig erholen. Diese Struktur verbessert die Schwellenleistung massiv.",
+        video:"https://www.youtube.com/watch?v=k90eSf3XNlA", tip:"Letzten 2 Intervalle werden mental schwer – durchhalten!" },
+      { icon:"❄️", name:"Cool-down", sets:"5 Min",
+        desc:"Locker ausfahren. Danach Beine hochlegen und 5 Min Stretching.",
+        video:"", tip:"" },
+    ]
+  },
+  {
+    day:22, type:"train", focus:"Ganzkörper",
+    title:"Ganzkörper Compound B",
+    tip:"Schwerste Compound-Sitzung bisher. RPE 8. Volle Konzentration.",
+    exercises:[
+      { icon:"⚡", name:"Kreuzheben schwer", sets:"5×4",
+        desc:"Gewicht erhöhen. 5 Sätze×4 Wiederholungen. Kreuzheben ist die Mutter aller Kraftübungen. Volle Konzentration, Gürtel wenn vorhanden.",
+        video:"https://www.youtube.com/watch?v=AweC3UaM14o", tip:"Zwischen Sätzen 3 Min Pause. Keine Abkürzungen." },
+      { icon:"🔱", name:"Push-Press explosiv", sets:"4×5",
+        desc:"Maximale Explosivität beim Hochdrücken. Kurzes, kraftvolles Einfedern der Knie, dann alles in die Stange. Trainiert Schnellkraft der gesamten kinetischen Kette.",
+        video:"https://www.youtube.com/watch?v=iaBVSJm78ko", tip:"Der Hüftstoß trägt die Stange – Schultern vollenden nur." },
+      { icon:"🏋️", name:"Klimmzüge maximal (AMRAP)", sets:"3 Sätze",
+        desc:"So viele saubere Wiederholungen wie möglich je Satz. Saubere Form zählt – kein Schwingen. Notiere die Zahlen. Diese werden jede Woche mehr.",
+        video:"https://www.youtube.com/watch?v=eGo4IYlbE5g", tip:"Voller Hang unten – keine halben Klimmzüge." },
+      { icon:"⚡", name:"Turkish Get-up schwer", sets:"3×3 je Seite",
+        desc:"Schwerstes Gewicht mit sauberer Technik. Jede der 7 Phasen kontrolliert ausführen. Die Schulter stabilisiert das Gewicht die ganze Zeit – absolutes Segler-Training.",
+        video:"https://www.youtube.com/watch?v=0bWRPC49-KI", tip:"Augen immer auf die KB gerichtet." },
+      { icon:"🐉", name:"Ab-Wheel Rollout / Dragon Flag", sets:"3×8",
+        desc:"Ab-Wheel: aus dem Knie- oder Fußstand langsam nach vorne rollen, maximale Streckung, dann zurück. Oder Dragon Flag auf der Bank. Beide trainieren Core-Anti-Extension.",
+        video:"https://www.youtube.com/watch?v=rCh3Q04w_-E", tip:"Lendenwirbelsäule NICHT durchhängen lassen." },
+    ]
+  },
+  {
+    day:23, type:"rest", focus:"Erholung",
+    title:"Aktive Erholung",
+    tip:"Nach dem schweren Compound-Tag ist aktive Regeneration ideal.",
+    exercises:[
+      { icon:"🧘", name:"Stretching / Yoga", sets:"30 Min",
+        desc:"Gesamtkörper-Dehnung. Besonders: Hüftbeuger, Hamstrings, Brustwirbelsäule, Schultern. Yin-Yoga-Stil: Positionen 3–5 Min halten.",
+        video:"https://www.youtube.com/watch?v=4pKly2JojMw", tip:"" },
+      { icon:"🔄", name:"Gesamtkörper-Mobilisation", sets:"15 Min",
+        desc:"World's Greatest Stretch, Thorax-Rotationen, Ankle Circles. Alles was Beweglichkeit fördert.",
+        video:"https://www.youtube.com/watch?v=A8sNsm4NKRY", tip:"" },
+    ]
+  },
+  {
+    day:24, type:"train", focus:"Kraft+",
+    title:"Oberkörper Intensiv B",
+    tip:"Griffkraft-Fokus heute. Der Faktor der über WM-Leistung entscheidet. RPE 7–8.",
+    exercises:[
+      { icon:"💪", name:"Klimmzüge Untergriff gewichtet", sets:"5×5",
+        desc:"Zusatzgewicht, enger Untergriff. Intensivste Klimmzug-Variation. Shoulder Girdle Stärke und Bizeps arbeiten maximal.",
+        video:"https://www.youtube.com/watch?v=eGo4IYlbE5g", tip:"Tempo: 2 Sek hoch, 1 Sek Pause, 3 Sek runter." },
+      { icon:"🔱", name:"Kurzhantel Schulterdrücken", sets:"4×8",
+        desc:"Sitzend oder stehend, Kurzhanteln auf Schulterhöhe. Unabhängige Armbewegung erlaubt natürlichere Schulterrotation als Langhantel. Alternierend oder gleichzeitig.",
+        video:"https://www.youtube.com/watch?v=qEwKCR5JCog", tip:"Arme nicht vollständig strecken oben – Spannung halten." },
+      { icon:"⚓", name:"Renegade Row (Kurzhantel)", sets:"3×8 je Seite",
+        desc:"Liegestütz-Position mit Kurzhanteln. Eine Hand zieht Hantel zur Hüfte, andere stabilisiert. Hüfte nicht drehen. Kombiniert Push + Pull + Core-Stabilität.",
+        video:"https://www.youtube.com/watch?v=Qk_MrQlNq9s", tip:"Füße breit aufstellen für mehr Stabilität am Anfang." },
+      { icon:"⬇️", name:"Trizeps-Dips gewichtet", sets:"3×10",
+        desc:"Dips mit Zusatzgewicht. Ellbogen eng, leicht nach vorne lehnen. Trizeps + untere Brust. Wichtig für Schot-Arbeit und Boom-Handling.",
+        video:"https://www.youtube.com/watch?v=2z8JmckerwIs", tip:"Schultern tief halten – nicht hochziehen." },
+      { icon:"✊", name:"Isometrisches Griffkraft-Training", sets:"3×45 Sek",
+        desc:"Schwere Hantel oder Langhantelstange einfach halten ohne Bewegung. Oder: Handtuch um Klimmzugstange wickeln und hängen. Unterarm-Ausdauer ist beim Dauermanöver entscheidend.",
+        video:"https://www.youtube.com/watch?v=_kFeEAFcWoQ", tip:"Wenn du loslassen willst – noch 10 Sek durchhalten." },
+    ]
+  },
+  {
+    day:25, type:"cardio", focus:"Cardio",
+    title:"Fahrradrolle – Langer Z2",
+    tip:"Längste Ausdauereinheit bisher. Mentale Stärke aufbauen – wie bei einer langen Regatta.",
+    exercises:[
+      { icon:"🚴", name:"Zone 2 Ausdauer", sets:"50 Min",
+        desc:"Gleichmäßige 50 Minuten in Zone 2. Kadenz 85–95 rpm. Letzte 5 Min können Z1 sein. Diese Einheit trainiert die mitochondriale Dichte – die Basis für Regatta-Ausdauer.",
+        video:"https://www.youtube.com/watch?v=4oThsFbKMgE", tip:"Stell dir vor du segelst den letzten Kurs der WM." },
+    ]
+  },
+  {
+    day:26, type:"train", focus:"Unterkörper Power",
+    title:"Unterkörper Power B",
+    tip:"Pause-Squat als neue Technik – enormer Trapez-Kraft-Transfer. RPE 8.",
+    exercises:[
+      { icon:"🦵", name:"Pause-Squat (Langhantel)", sets:"4×5",
+        desc:"Kniebeuge wie normal aber am tiefsten Punkt 3 Sekunden halten – komplett entspannt, dann hochdrücken. Eliminiert den Dehnungsreflex und zwingt zu reiner Muskelkraft. Trainiert genau die Trapez-Position.",
+        video:"https://www.youtube.com/watch?v=KbPNS3UKvLM", tip:"Weniger Gewicht als normale Kniebeuge – aber enorm effektiv." },
+      { icon:"🎯", name:"Einbeiniges Rumänisches Kreuzheben (KB)", sets:"3×8 je Bein",
+        desc:"Einbeinig stehen, KB in gegenüberliegender Hand. Hüfte nach hinten, Oberkörper senkt parallel zum Boden, Standbein leicht gebeugt. Gleichgewicht und unilaterale Rumpfkraft.",
+        video:"https://www.youtube.com/watch?v=2Ya_IcS_Q5A", tip:"Fixierten Punkt anschauen für besseres Gleichgewicht." },
+      { icon:"⚡", name:"Ausfallschritte explosiv (Kettlebell)", sets:"4×8 je Bein",
+        desc:"Kurzhanteln oder KB, explosiver Ausstieg aus dem Ausfallschritt zurück in Stand. Trainiert reaktive Kraft der Beine. Wichtig für Wende- und Halse-Manöver bei Starkwind.",
+        video:"https://www.youtube.com/watch?v=D7KaRcUTQeE", tip:"Weich landen nach jedem Schritt." },
+      { icon:"🌊", name:"Copenhagen Plank", sets:"3×20 Sek je Seite",
+        desc:"Seitliche Position, Fuß auf erhöhter Fläche (Stuhl, Bank). Körper in einer Linie halten. Trainiert Adduktoren isometrisch – oft vernachlässigt und wichtig für Kniestabilität.",
+        video:"https://www.youtube.com/watch?v=0GL7GKiMaQw", tip:"Kann auch mit Fuß auf dem Boden gestartet werden." },
+      { icon:"👣", name:"Wadenheben schwer", sets:"3×15",
+        desc:"Einbeinig auf Stufe, volle Bewegungsamplidude (Ferse ganz runter, auf Zehenspitzen hoch). Waden werden beim Segelmanöver konstant statisch belastet.",
+        video:"https://www.youtube.com/watch?v=gwLzBJYoWlI", tip:"Einbeinig macht es doppelt so effektiv." },
+    ]
+  },
+  {
+    day:27, type:"rest", focus:"Erholung",
+    title:"Ruhetag",
+    tip:"Gönne dir heute Ruhe nach der intensiven Phase.",
+    exercises:[
+      { icon:"🛁", name:"Foam Rolling + Dehnen", sets:"20 Min",
+        desc:"Besonders Beine, Gesäß und Rücken nach den schweren Unterkörper-Einheiten. Langsam über empfindliche Stellen.",
+        video:"https://www.youtube.com/watch?v=ypI-hv8JNBE", tip:"" },
+    ]
+  },
+  {
+    day:28, type:"rest", focus:"Ruhetag",
+    title:"Ruhetag – Phase 2 fertig!",
+    tip:"Exzellent! Phase 2 abgeschlossen. Nächste Woche: Maximalkraft-Woche. Komplett erholen.",
+    exercises:[
+      { icon:"😴", name:"Komplette Erholung", sets:"–",
+        desc:"Dieser Ruhetag vor Phase 3 ist bewusst eingebaut. Komm erholt und motiviert in die Maximalkraft-Woche.",
+        video:"", tip:"" },
+    ]
+  },
+
+  // PHASE 3
+  {
+    day:29, type:"power", focus:"Power",
+    title:"Maximalkraft A",
+    tip:"RPE 8–9. Längere Pausen: 3 Min. Heute zählt jede einzelne Wiederholung.",
+    exercises:[
+      { icon:"⚡", name:"Kreuzheben – Annäherung an 3RM", sets:"Auf zu 3×3",
+        desc:"Warm-up Sätze: 50%, 65%, 75%, 85%, dann 90%+ für 3 Wiederholungen. Teste deine Kraft-Grenze. Notiere das Gewicht. Das ist deine WM-Basis.",
+        video:"https://www.youtube.com/watch?v=AweC3UaM14o", tip:"Lieber etwas leichter und technisch sauber." },
+      { icon:"🏋️", name:"Klimmzüge maximal gewichtet", sets:"4×3–4",
+        desc:"Schwerstes Zusatzgewicht das 3–4 Wiederholungen erlaubt. Reine Maximalkraft. Zwischen Sätzen 3 Min erholen.",
+        video:"https://www.youtube.com/watch?v=eGo4IYlbE5g", tip:"Das ist kein Volumen-Training – es ist Kraft-Training." },
+      { icon:"🔱", name:"Push-Press schwer", sets:"4×4",
+        desc:"Schwerstes Gewicht für 4 saubere Wiederholungen. Explosiver Hüftstoß, stabile Landung. Kern wie Stahl.",
+        video:"https://www.youtube.com/watch?v=iaBVSJm78ko", tip:"" },
+      { icon:"🧱", name:"Core Finisher – Plank-Variation", sets:"2×45 Sek",
+        desc:"Abschluss: RKC Plank (maximale Muskelanspannung im Plank) oder Hollow Body Hold. Kurz und intensiv.",
+        video:"https://www.youtube.com/watch?v=ASdvN_XEl_c", tip:"" },
+    ]
+  },
+  {
+    day:30, type:"cardio", focus:"Cardio",
+    title:"Fahrradrolle – Pyramiden",
+    tip:"Pyramiden-Intervalle fordern mentale Stärke – perfekte WM-Vorbereitung.",
+    exercises:[
+      { icon:"🔥", name:"Warm-up", sets:"8 Min",
+        desc:"Locker einfahren, 2 kurze Aktivierungs-Sprints einbauen.",
+        video:"", tip:"" },
+      { icon:"⚡", name:"Pyramide: 1/2/3/2/1 Min Z4, je 90 Sek Pause", sets:"Gesamt ~20 Min",
+        desc:"1 Min hart, 90 Sek locker, 2 Min hart, 90 Sek locker, 3 Min hart (Gipfel!), 90 Sek locker, 2 Min hart, 90 Sek locker, 1 Min hart. Zone 4 = 85–92% HFmax.",
+        video:"https://www.youtube.com/watch?v=k90eSf3XNlA", tip:"Der 3-Minuten-Block ist der härteste – da zeigt sich Charakter." },
+      { icon:"❄️", name:"Cool-down", sets:"8 Min",
+        desc:"Besonders lange Cool-down nach diesen intensiven Intervallen.",
+        video:"", tip:"" },
+    ]
+  },
+  {
+    day:31, type:"power", focus:"Power",
+    title:"Segler Power-Circuit",
+    tip:"Athletischer Komplex – Kraftausdauer und Schnellkraft kombiniert. RPE 8.",
+    exercises:[
+      { icon:"⚡", name:"Klimmzüge explosiv + Gewicht", sets:"4×4",
+        desc:"Maximaler Power-Klimmzug mit Zusatzgewicht. So explosiv wie möglich nach oben – Stange so tief wie möglich bringen. Trainiert den schnellen Kraft-Einsatz beim Einholen.",
+        video:"https://www.youtube.com/watch?v=7sqon2_Q_-E", tip:"" },
+      { icon:"🎯", name:"Kettlebell Snatch", sets:"4×6 je Seite",
+        desc:"KB vom Boden in einem Schwung über Kopf in die gestreckte Position. Hüftstoß treibt KB, Arm führt nur. Explosivste KB-Übung. Ganzkörper-Power in einer Bewegung.",
+        video:"https://www.youtube.com/watch?v=TknUdBs3iKA", tip:"Erst einarmigen Swing beherrschen, dann Snatch lernen." },
+      { icon:"🏋️", name:"Langhantel Complex (Hang Clean + Push Press)", sets:"3×5",
+        desc:"Stange aus dem Hang in den Rack-Position reißen (Hang Clean), dann sofort über Kopf drücken (Push Press). Kombinierte Ganzkörper-Power-Sequenz ohne Absetzen.",
+        video:"https://www.youtube.com/watch?v=yCm6PCKhBKI", tip:"Leichtes Gewicht lernen, dann steigern." },
+      { icon:"🔄", name:"Rotations-Woodchop schwer", sets:"3×10 je Seite",
+        desc:"Schwere KB diagonal mit Rotation führen. Volle Rumpfrotation, Hüfte mit einbeziehen. Maximale Rotationskraft.",
+        video:"https://www.youtube.com/watch?v=pAplQXvPyeQ", tip:"" },
+      { icon:"✊", name:"Farmer's Walk maximal", sets:"3×20m",
+        desc:"Schwerste mögliche Kettlebells oder Hanteln. 20m gehen ohne Absetzen. Griffkraft, Core, alles arbeitet maximal.",
+        video:"https://www.youtube.com/watch?v=Fkzk_RqlYig", tip:"Schultern zurück – aufrecht wie ein Leuchtturm." },
+    ]
+  },
+  {
+    day:32, type:"rest", focus:"Erholung",
+    title:"Aktive Erholung",
+    tip:"Erholung zwischen den Power-Tagen ist essentiell.",
+    exercises:[
+      { icon:"🚴", name:"Fahrradrolle Z1", sets:"20 Min",
+        desc:"Sehr locker. Beine durchbluten lassen.",
+        video:"https://www.youtube.com/watch?v=Ri0qBiE-Nf8", tip:"" },
+      { icon:"🧘", name:"Stretching / Mobilisation", sets:"15 Min",
+        desc:"Schultern, Hüfte, Thorax. Alles was nach den schweren Power-Einheiten verkürzt ist.",
+        video:"https://www.youtube.com/watch?v=4pKly2JojMw", tip:"" },
+    ]
+  },
+  {
+    day:33, type:"power", focus:"Power",
+    title:"Maximalkraft B",
+    tip:"Letzte wirklich schwere Einheit. Danach Tapering. Alles rauslassen! RPE 8–9.",
+    exercises:[
+      { icon:"🦵", name:"Kniebeuge 3×3 (heavy)", sets:"3×3",
+        desc:"Drei schwere Sätze à 3 Wiederholungen. Annäherung an 3RM Kniebeuge. Volle Tiefe, maximales Gewicht mit sauberer Form.",
+        video:"https://www.youtube.com/watch?v=ultWZbUMPL8", tip:"Das hier ist das schwerste Kniebeuge-Training des Plans." },
+      { icon:"🔱", name:"Schulterdrücken 4×4", sets:"4×4",
+        desc:"OHP maximal. 4 Wiederholungen = Kraft-Bereich. Stehend für maximale Core-Aktivierung.",
+        video:"https://www.youtube.com/watch?v=2yjwXTZQDDI", tip:"" },
+      { icon:"⚓", name:"Langhantel-Rudern 4×4 schwer", sets:"4×4",
+        desc:"Schwerstes Rudern des Plans. Pendlay Row oder normaler Barbell Row. Rücken-Zugkraft auf Maximum testen.",
+        video:"https://www.youtube.com/watch?v=kG_1eBe0xUA", tip:"" },
+      { icon:"🌊", name:"Hollow Body + Ab-Wheel", sets:"3×8",
+        desc:"Hollow Body Hold 20 Sek, dann direkt 8 Ab-Wheel Rollouts als Supersatz. Core-Finisher nach den schweren Compound-Lifts.",
+        video:"https://www.youtube.com/watch?v=rCh3Q04w_-E", tip:"" },
+    ]
+  },
+  {
+    day:34, type:"cardio", focus:"Cardio",
+    title:"Fahrradrolle – 45 Min Z2",
+    tip:"Letzte intensive Ausdauereinheit vor dem Tapering. Mentale Note setzen.",
+    exercises:[
+      { icon:"🚴", name:"Aerobe Erhaltung", sets:"45 Min Z2",
+        desc:"Gleichmäßige 45 Min in Zone 2. Kadenz konstant. Stell dir die WM-Kurse vor. Der Körper ist jetzt auf dem Höhepunkt der Ausdauerkapazität.",
+        video:"https://www.youtube.com/watch?v=4oThsFbKMgE", tip:"Du bist stärker als vor 34 Tagen – das ist messbar." },
+    ]
+  },
+  {
+    day:35, type:"power", focus:"Power",
+    title:"Power & Grip Day",
+    tip:"Letzter intensiver Trainingstag. Alles was Grip und Explosivkraft fordert.",
+    exercises:[
+      { icon:"⚡", name:"Explosiv-Klimmzüge", sets:"5×4",
+        desc:"Maximale Explosivität, kein Zusatzgewicht. Power-Klimmzüge. So schnell wie möglich hoch.",
+        video:"https://www.youtube.com/watch?v=7sqon2_Q_-E", tip:"" },
+      { icon:"🎯", name:"KB Swing beidarmig schwer", sets:"4×10",
+        desc:"Schwerstes KB-Gewicht, explosiver Hüftstoß. Letzte intensive Posterior-Chain-Einheit.",
+        video:"https://www.youtube.com/watch?v=YSxHifyI6s8", tip:"Glutes maximal anspannen oben." },
+      { icon:"✊", name:"Griffkraft-Circuit", sets:"3×max",
+        desc:"Rotation: 30 Sek Hantel halten (links) → 30 Sek Unterarm-Curl → 30 Sek Hantel halten (rechts). Kein Pausieren zwischen den Stationen. Griffkraft-Ausdauer.",
+        video:"https://www.youtube.com/watch?v=_kFeEAFcWoQ", tip:"Schmerz in den Unterarmen ist normal – durchhalten." },
+      { icon:"🌊", name:"Side Plank + Hip Abduction", sets:"3×15 je Seite",
+        desc:"Side Plank halten, oberes Bein heben und senken (Hip Abduction). Kombiniert laterale Core-Stabilität mit Gluteus medius. Für Balance und Stabilität am Boot.",
+        video:"https://www.youtube.com/watch?v=WlhVOKxUbIM", tip:"" },
+    ]
+  },
+  {
+    day:36, type:"rest", focus:"Ruhetag",
+    title:"Ruhetag – Tapering beginnt",
+    tip:"Ab jetzt Tapering! Volumen reduzieren, Intensität halten. Körper auftanken für die WM.",
+    exercises:[
+      { icon:"😴", name:"Komplette Erholung", sets:"–",
+        desc:"Heute nichts. Der Körper wird in den nächsten Tagen 'überkomlensieren' – du wirst zur WM stärker und frischer sein als heute.",
+        video:"", tip:"" },
+    ]
+  },
+  {
+    day:37, type:"train", focus:"Leicht",
+    title:"Tapering – Oberkörper leicht",
+    tip:"–30% Volumen gegenüber letzter Woche. Gleiche Intensität. Nur frisch bleiben.",
+    exercises:[
+      { icon:"🏋️", name:"Klimmzüge (normal, ohne Zusatz)", sets:"3×5",
+        desc:"Leichte Klimmzüge, saubere Form. Keine Erschöpfung erzeugen. Nur Aktivierung.",
+        video:"https://www.youtube.com/watch?v=eGo4IYlbE5g", tip:"Schnell aus diesem Training raus." },
+      { icon:"🔱", name:"Schulterdrücken –30% Gewicht", sets:"3×6",
+        desc:"Reduziertes Gewicht. Schultern aktivieren, nicht belasten.",
+        video:"https://www.youtube.com/watch?v=2yjwXTZQDDI", tip:"" },
+      { icon:"💪", name:"Rudern leicht", sets:"3×8",
+        desc:"Moderates Gewicht, saubere Technik. Rücken aktivieren und mobilisieren.",
+        video:"https://www.youtube.com/watch?v=DMo3HJoawmU", tip:"" },
+      { icon:"🔄", name:"Schulter-Mobilisation", sets:"10 Min",
+        desc:"Band Pull-Aparts, Shoulder Circles, Arm Crosses. Schultern für die WM vorbereiten.",
+        video:"https://www.youtube.com/watch?v=yCYPmTdgFMU", tip:"" },
+    ]
+  },
+  {
+    day:38, type:"cardio", focus:"Cardio",
+    title:"Rolle – kurz und leicht",
+    tip:"Nur aktivieren. Kein Stress, keine Erschöpfung.",
+    exercises:[
+      { icon:"🚴", name:"20 Min Z1–Z2 locker", sets:"20 Min",
+        desc:"Sehr lockeres Radeln. In der Mitte zwei kurze 1-Minuten-Abschnitte etwas schneller (Z3) um das System zu aktivieren. Kein echter Stress.",
+        video:"https://www.youtube.com/watch?v=Ri0qBiE-Nf8", tip:"Frisch soll das Gefühl sein, nicht erschöpft." },
+    ]
+  },
+  {
+    day:39, type:"train", focus:"Leicht",
+    title:"Tapering – Core & Mobilität",
+    tip:"Letzte leichte Einheit. Nervensystem beruhigen, Körper in Startposition bringen.",
+    exercises:[
+      { icon:"🧱", name:"Plank / Side Plank", sets:"2×30 Sek je",
+        desc:"Aktivierungs-Plank. Nicht erschöpfen – nur Core-Aktivierung.",
+        video:"https://www.youtube.com/watch?v=ASdvN_XEl_c", tip:"" },
+      { icon:"⚡", name:"Turkish Get-up leicht", sets:"2×2 je Seite",
+        desc:"Leichtes Gewicht. Perfekte Technik. Koordinations-Aktivierung.",
+        video:"https://www.youtube.com/watch?v=0bWRPC49-KI", tip:"" },
+      { icon:"🧘", name:"Gesamtkörper-Dehnen", sets:"20 Min",
+        desc:"Ruhige Dehnung aller Muskelgruppen. Langsam, tief atmen. Jede Position 60–90 Sek halten.",
+        video:"https://www.youtube.com/watch?v=qULTwquOuT4", tip:"" },
+      { icon:"🌬️", name:"Atemübungen / Entspannung", sets:"10 Min",
+        desc:"Box Breathing: 4 Sek einatmen, 4 Sek halten, 4 Sek ausatmen, 4 Sek halten. Parasympathisches Nervensystem aktivieren. Ideal vor Wettkampf.",
+        video:"https://www.youtube.com/watch?v=tybOi4hjZFQ", tip:"Diese Technik auch morgen beim Briefing nutzen." },
+    ]
+  },
+  {
+    day:40, type:"power", focus:"⚓ WM!",
+    title:"WETTKAMPF-TAG – Du bist bereit!",
+    tip:"40 Tage Training sind in deinen Muskeln gespeichert. Vertraue dem Prozess. Gutes Segeln!",
+    exercises:[
+      { icon:"⚡", name:"Kurzes Aktivierungs-Warm-up", sets:"10 Min",
+        desc:"Gelenke mobilisieren, Herzfrequenz leicht erhöhen. Arm-Swings, Hüftkreisen, leichte Squats. Nicht erschöpfen – nur wach werden.",
+        video:"https://www.youtube.com/watch?v=A8sNsm4NKRY", tip:"" },
+      { icon:"🚴", name:"5 Min Fahrradrolle / Spaziergang", sets:"locker",
+        desc:"Sehr locker – nur um warm zu werden. Kein Widerstand, kein Stress.",
+        video:"", tip:"" },
+      { icon:"🌊", name:"Schulter-Kreisen / Dehnen", sets:"5 Min",
+        desc:"Letzte Mobilisation. Fokus auf Schultern und Hüfte – die wichtigsten Strukturen beim Flying Dutchman.",
+        video:"https://www.youtube.com/watch?v=yCYPmTdgFMU", tip:"" },
+      { icon:"🏆", name:"STARTE DURCH! ⛵", sets:"Full Send",
+        desc:"Du hast 40 Tage investiert. Dein Körper ist stärker, deine Mitte stabiler, deine Ausdauer besser als je zuvor. Jetzt zeigst du es auf dem Wasser. Leinen los!",
+        video:"", tip:"Gutes Segeln und viel Erfolg bei der Flying Dutchman WM! 🏆" },
+    ]
+  },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentDay = 1;
+let doneDays = JSON.parse(localStorage.getItem('fd_done') || '[]');
+
+function saveDone() { try { localStorage.setItem('fd_done', JSON.stringify(doneDays)); } catch(e){} }
+
+// ============================================================
+// OVERVIEW
+// ============================================================
+function buildOverview() {
+  const g1 = document.getElementById('grid-phase1');
+  const g2 = document.getElementById('grid-phase2');
+  const g3 = document.getElementById('grid-phase3');
+  g1.innerHTML = g2.innerHTML = g3.innerHTML = '';
+
+  DAYS.forEach(d => {
+    const done = doneDays.includes(d.day);
+    const typeClass = d.type === 'rest' ? 'rest' : d.type === 'power' || d.type === 'cardio' ? 'power' : '';
+    const card = document.createElement('div');
+    card.className = `day-thumb ${typeClass} ${done ? 'done' : ''}`;
+    card.onclick = () => showDay(d.day);
+    card.innerHTML = `
+      <div class="thumb-num">TAG<br>${d.day}</div>
+      <div class="thumb-title">${d.title}</div>
+      <div class="thumb-focus">${d.focus}</div>
+    `;
+    if (d.day <= 14) g1.appendChild(card);
+    else if (d.day <= 28) g2.appendChild(card);
+    else g3.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = (doneDays.length / 40) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${doneDays.length} / 40 Tage`;
+}
+
+// ============================================================
+// DAY PAGE
+// ============================================================
+function showDay(n) {
+  currentDay = n;
+  const d = DAYS.find(x => x.day === n);
+  document.getElementById('dp-daynum').textContent = 'TAG ' + d.day;
+  document.getElementById('dp-title').textContent = d.title;
+
+  document.getElementById('btn-prev').disabled = n === 1;
+  document.getElementById('btn-next').disabled = n === 40;
+
+  // Exercises
+  const exContainer = document.getElementById('dp-exercises');
+  exContainer.innerHTML = '';
+  d.exercises.forEach(ex => {
+    const card = document.createElement('div');
+    card.className = `ex-card ${d.type === 'rest' ? 'rest-ex' : ''}`;
+    const videoBtn = ex.video
+      ? `<a class="ex-video-btn" href="${ex.video}" target="_blank" rel="noopener">▶ Anleitung</a>`
+      : '';
+    const exTip = ex.tip ? `<div class="ex-tip">💡 ${ex.tip}</div>` : '';
+    card.innerHTML = `
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-icon">${ex.icon}</div>
+          <div class="ex-name-wrap">
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-sets-badge">${ex.sets}</div>
+          </div>
+        </div>
+        ${videoBtn}
+      </div>
+      <div class="ex-desc">${ex.desc}${exTip}</div>
+    `;
+    exContainer.appendChild(card);
+  });
+
+  // Tip
+  const tipEl = document.getElementById('dp-tip');
+  tipEl.innerHTML = d.tip ? `<div class="day-tip"><strong>💬 Coach-Tipp:</strong> ${d.tip}</div>` : '';
+
+  // Done button
+  const doneBtn = document.getElementById('dp-done-btn');
+  const isDone = doneDays.includes(n);
+  doneBtn.textContent = isDone ? '✓ ERLEDIGT – NOCHMAL KLICKEN ZUM RÜCKGÄNGIG' : '✓ TAG ALS ERLEDIGT MARKIEREN';
+  doneBtn.className = 'done-btn' + (isDone ? ' is-done' : '');
+
+  document.getElementById('overview-page').style.display = 'none';
+  document.getElementById('day-page').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function showOverview() {
+  document.getElementById('day-page').style.display = 'none';
+  document.getElementById('overview-page').style.display = 'block';
+  buildOverview();
+  window.scrollTo(0,0);
+}
+
+function navigateDay(dir) {
+  const n = currentDay + dir;
+  if (n >= 1 && n <= 40) showDay(n);
+}
+
+function toggleDone() {
+  const idx = doneDays.indexOf(currentDay);
+  if (idx === -1) doneDays.push(currentDay);
+  else doneDays.splice(idx, 1);
+  saveDone();
+  const doneBtn = document.getElementById('dp-done-btn');
+  const isDone = doneDays.includes(currentDay);
+  doneBtn.textContent = isDone ? '✓ ERLEDIGT – NOCHMAL KLICKEN ZUM RÜCKGÄNGIG' : '✓ TAG ALS ERLEDIGT MARKIEREN';
+  doneBtn.className = 'done-btn' + (isDone ? ' is-done' : '');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildOverview();
+</script>
+</body>
+</html>
